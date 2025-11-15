@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Shared Finance App — Month History</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+			}
+
+			body {
+				background: #f5f5f5;
+				padding: 16px;
+				min-height: 100vh;
+			}
+
+			.header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 12px 16px;
+				background: white;
+				border-radius: 12px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.title {
+				font-size: 18px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.timeline {
+				display: flex;
+				gap: 8px;
+				overflow-x: auto;
+				padding: 8px 0;
+				margin-bottom: 16px;
+				background: white;
+				border-radius: 12px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+				padding: 12px;
+			}
+
+			.timeline-month {
+				min-width: 80px;
+				padding: 8px 12px;
+				background: #f9f9f9;
+				border: 1px solid #ddd;
+				border-radius: 8px;
+				text-align: center;
+				font-size: 14px;
+				cursor: pointer;
+				white-space: nowrap;
+			}
+
+			.timeline-month.active {
+				background: #007aff;
+				color: white;
+				border-color: #007aff;
+			}
+
+			.month-card {
+				background: white;
+				border-radius: 12px;
+				padding: 16px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.month-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				margin-bottom: 8px;
+			}
+
+			.month-title {
+				font-size: 16px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.month-status {
+				padding: 4px 8px;
+				border-radius: 12px;
+				font-size: 12px;
+				font-weight: 600;
+				color: white;
+			}
+
+			.status-past {
+				background: #888;
+			}
+
+			.month-stats {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 8px;
+				font-size: 14px;
+				color: #666;
+			}
+
+			.stat {
+				text-align: center;
+			}
+
+			.stat-label {
+				font-size: 12px;
+				color: #888;
+			}
+
+			.stat-value {
+				font-size: 14px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.ai-badge {
+				background: #ff9500;
+				color: white;
+				padding: 4px 8px;
+				border-radius: 12px;
+				font-size: 12px;
+				font-weight: 600;
+				margin-top: 8px;
+				cursor: pointer;
+			}
+
+			.action-bar {
+				display: flex;
+				gap: 8px;
+				margin-top: 16px;
+			}
+
+			.btn {
+				flex: 1;
+				padding: 12px;
+				font-size: 16px;
+				border: none;
+				border-radius: 8px;
+				cursor: pointer;
+				text-align: center;
+			}
+
+			.btn-primary {
+				background: #007aff;
+				color: white;
+			}
+
+			.btn-secondary {
+				background: #888;
+				color: white;
+			}
+
+			.btn-primary:hover {
+				background: #0051cc;
+			}
+
+			.btn-secondary:hover {
+				background: #666;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="header">
+			<div class="title">Month History</div>
+		</div>
+
+		<div class="timeline">
+			<div class="timeline-month" onclick="selectMonth(this)">
+				Oct 2025
+			</div>
+			<div class="timeline-month active" onclick="selectMonth(this)">
+				Nov 2025
+			</div>
+			<div class="timeline-month" onclick="selectMonth(this)">
+				Dec 2025
+			</div>
+			<div class="timeline-month" onclick="selectMonth(this)">
+				Jan 2026
+			</div>
+			<div class="timeline-month" onclick="selectMonth(this)">
+				Feb 2026
+			</div>
+		</div>
+
+		<!-- Month Card 1 -->
+		<div class="month-card">
+			<div class="month-header">
+				<div class="month-title">November 2025</div>
+				<div class="month-status status-past">Past</div>
+			</div>
+			<div class="month-stats">
+				<div class="stat">
+					<div class="stat-label">Income</div>
+					<div class="stat-value">£3,000.00</div>
+				</div>
+				<div class="stat">
+					<div class="stat-label">Shared Expenses</div>
+					<div class="stat-value">£2,100.00</div>
+				</div>
+				<div class="stat">
+					<div class="stat-label">Allowance</div>
+					<div class="stat-value">£450.00</div>
+				</div>
+			</div>
+			<div class="ai-badge" onclick="viewInsight('2025-11')">
+				AI Insight
+			</div>
+		</div>
+
+		<!-- Month Card 2 -->
+		<div class="month-card">
+			<div class="month-header">
+				<div class="month-title">October 2025</div>
+				<div class="month-status status-past">Past</div>
+			</div>
+			<div class="month-stats">
+				<div class="stat">
+					<div class="stat-label">Income</div>
+					<div class="stat-value">£2,950.00</div>
+				</div>
+				<div class="stat">
+					<div class="stat-label">Shared Expenses</div>
+					<div class="stat-value">£2,050.00</div>
+				</div>
+				<div class="stat">
+					<div class="stat-label">Allowance</div>
+					<div class="stat-value">£450.00</div>
+				</div>
+			</div>
+			<div class="ai-badge" onclick="viewInsight('2025-10')">
+				AI Insight
+			</div>
+		</div>
+
+		<!-- Month Card 3 -->
+		<div class="month-card">
+			<div class="month-header">
+				<div class="month-title">December 2025</div>
+				<div class="month-status status-past">Past</div>
+			</div>
+			<div class="month-stats">
+				<div class="stat">
+					<div class="stat-label">Income</div>
+					<div class="stat-value">£3,050.00</div>
+				</div>
+				<div class="stat">
+					<div class="stat-label">Shared Expenses</div>
+					<div class="stat-value">£2,150.00</div>
+				</div>
+				<div class="stat">
+					<div class="stat-label">Allowance</div>
+					<div class="stat-value">£450.00</div>
+				</div>
+			</div>
+			<div class="ai-badge" onclick="viewInsight('2025-12')">
+				AI Insight
+			</div>
+		</div>
+
+		<div class="action-bar">
+			<a href="2_dashboard.html" class="btn btn-secondary"
+				>Back to Dashboard</a
+			>
+			<button class="btn btn-primary" onclick="compareMonths()">
+				Compare Months
+			</button>
+		</div>
+
+		<script>
+			function selectMonth(el) {
+				document
+					.querySelectorAll(".timeline-month")
+					.forEach((btn) => btn.classList.remove("active"));
+				el.classList.add("active");
+				alert(`Loading data for ${el.textContent}...`);
+			}
+
+			function viewInsight(ym) {
+				alert(
+					`Viewing AI Insight for ${ym}...\nIn real app: opens /api/v1/ai/${ym}`
+				);
+			}
+
+			function goBack() {
+				alert("Returning to Dashboard...");
+			}
+
+			function compareMonths() {
+				alert("Opening Month Comparison View...");
+			}
+		</script>
+	</body>
+</html>

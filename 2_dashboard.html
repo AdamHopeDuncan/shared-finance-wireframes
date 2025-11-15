@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Shared Finance App — Dashboard</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+			}
+
+			body {
+				background: #f5f5f5;
+				padding: 16px;
+				min-height: 100vh;
+			}
+
+			.header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 12px 16px;
+				background: white;
+				border-radius: 12px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.month-selector {
+				font-size: 18px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.status-badge {
+				padding: 4px 12px;
+				border-radius: 20px;
+				font-size: 12px;
+				font-weight: 600;
+				color: white;
+			}
+
+			.status-upcoming {
+				background: #ff9500;
+			}
+			.status-in-progress {
+				background: #007aff;
+			}
+			.status-past {
+				background: #888;
+			}
+
+			.card {
+				background: white;
+				border-radius: 12px;
+				padding: 16px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.card-title {
+				font-size: 16px;
+				font-weight: 600;
+				margin-bottom: 12px;
+				color: #333;
+			}
+
+			.row {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 8px;
+			}
+
+			.label {
+				font-size: 14px;
+				color: #666;
+			}
+
+			.value {
+				font-size: 16px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.btn-secondary {
+				background: #888;
+				color: white;
+				border: none;
+				border-radius: 8px;
+				padding: 12px;
+				font-size: 16px;
+				cursor: pointer;
+				text-align: center;
+				display: block;
+				width: 100%;
+				text-decoration: none;
+				margin-top: 1em;
+			}
+
+			.btn-secondary:hover {
+				background: #666;
+			}
+
+			.alert-banner {
+				background: #fff3cd;
+				color: #856404;
+				padding: 12px 16px;
+				border-radius: 8px;
+				margin-bottom: 16px;
+				font-size: 14px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.alert-link {
+				color: #007aff;
+				text-decoration: underline;
+				font-weight: 600;
+				cursor: pointer;
+			}
+
+			.collapsible {
+				margin-top: 12px;
+				padding-top: 12px;
+				border-top: 1px solid #eee;
+			}
+
+			.collapsible-header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				cursor: pointer;
+				font-weight: 600;
+				color: #007aff;
+				font-size: 14px;
+			}
+
+			.collapsible-content {
+				display: none;
+				margin-top: 8px;
+				font-size: 14px;
+				color: #555;
+			}
+
+			.collapsible.expanded .collapsible-content {
+				display: block;
+			}
+
+			.ai-insight {
+				background: #e3f2fd;
+				padding: 12px;
+				border-radius: 8px;
+				margin-top: 8px;
+				font-size: 14px;
+				color: #0d47a1;
+			}
+
+			.action-btn {
+				display: block;
+				width: 100%;
+				padding: 12px;
+				margin-top: 16px;
+				background: #007aff;
+				color: white;
+				border: none;
+				border-radius: 8px;
+				font-size: 16px;
+				cursor: pointer;
+				text-align: center;
+			}
+
+			.action-btn:hover {
+				background: #0051cc;
+			}
+
+			.timeline {
+				display: flex;
+				gap: 8px;
+				overflow-x: auto;
+				padding: 8px 0;
+				margin: 16px 0;
+			}
+
+			.timeline-month {
+				min-width: 80px;
+				padding: 8px 12px;
+				background: white;
+				border: 1px solid #ddd;
+				border-radius: 8px;
+				text-align: center;
+				font-size: 14px;
+				cursor: pointer;
+			}
+
+			.timeline-month.active {
+				background: #007aff;
+				color: white;
+				border-color: #007aff;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="header">
+			<div class="month-selector">Month: November 2025</div>
+			<div class="status-badge status-in-progress">In-Progress</div>
+		</div>
+
+		<div class="alert-banner">
+			<span>3 transactions need categorization</span>
+			<a href="3_transaction_review.html" class="alert-link">Review →</a>
+		</div>
+
+		<div class="card">
+			<div class="card-title">Income Summary</div>
+			<div class="row">
+				<span class="label">Adam</span>
+				<span class="value">£2,000.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Riley</span>
+				<span class="value">£1,000.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Total Household Income</span>
+				<span class="value">£3,000.00</span>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-title">Shared Expenses</div>
+			<div class="row">
+				<span class="label">Bills</span>
+				<span class="value">£1,500.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Food</span>
+				<span class="value">£450.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Savings</span>
+				<span class="value">£100.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Other</span>
+				<span class="value">£150.00</span>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-title">Split Total</div>
+			<div class="row">
+				<span class="label">Surplus</span>
+				<span class="value">£800.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Allowance per Partner</span>
+				<span class="value">£400.00 each</span>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-title">Personal Allocation</div>
+			<div class="row">
+				<span class="label">Adam: Hobbies</span>
+				<span class="value">£200.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Adam: Travel</span>
+				<span class="value">£150.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Riley: Hobbies</span>
+				<span class="value">£175.00</span>
+			</div>
+			<div class="row">
+				<span class="label">Riley: Travel</span>
+				<span class="value">£125.00</span>
+			</div>
+			<div class="collapsible" onclick="toggleCollapsible(this)">
+				<a href="4_personal_allowance.html" class="collapsible-header"
+					>→ View Full Allocation</a
+				>
+				<div class="collapsible-content">
+					<div class="row">
+						<span class="label">Adam: Dining Out</span>
+						<span class="value">£50.00</span>
+					</div>
+					<div class="row">
+						<span class="label">Riley: Dining Out</span>
+						<span class="value">£75.00</span>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="card-title">AI Insight</div>
+			<div class="collapsible" onclick="toggleCollapsible(this)">
+				<div class="collapsible-header">→ View Insight</div>
+				<div class="collapsible-content">
+					<div class="ai-insight">
+						You spent 15% more on food this month. Consider
+						adjusting your budget.
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="timeline">
+			<div class="timeline-month active">Nov 2025</div>
+			<div class="timeline-month">Oct 2025</div>
+			<div class="timeline-month">Sep 2025</div>
+			<div class="timeline-month">Aug 2025</div>
+		</div>
+
+		<button class="action-btn" onclick="refreshData()">
+			Pull to Refresh
+		</button>
+
+		<a href="6_timeline.html" class="btn-secondary">Go to Timeline</a>
+
+		<script>
+			function goToReview() {
+				alert("Opening Transaction Review Screen...");
+				// In real app: navigate to /review
+			}
+
+			function toggleCollapsible(el) {
+				el.classList.toggle("expanded");
+			}
+
+			function refreshData() {
+				alert("Manually triggering sync...");
+				// In real app: call GET /api/v1/month/{current} to refresh
+			}
+		</script>
+	</body>
+</html>

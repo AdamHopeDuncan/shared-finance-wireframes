@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Shared Finance App — Onboarding</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+			}
+
+			body {
+				background: #f5f5f5;
+				padding: 20px;
+				height: 100vh;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.container {
+				width: 100%;
+				max-width: 360px;
+				background: white;
+				border-radius: 12px;
+				padding: 24px;
+				box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+				text-align: center;
+			}
+
+			h1 {
+				font-size: 22px;
+				margin-bottom: 16px;
+				color: #333;
+			}
+
+			.btn-group {
+				display: flex;
+				gap: 12px;
+				margin: 24px 0;
+			}
+
+			button {
+				flex: 1;
+				padding: 14px 16px;
+				font-size: 16px;
+				border: none;
+				border-radius: 8px;
+				background: #007aff;
+				color: white;
+				cursor: pointer;
+				transition: background 0.2s;
+			}
+
+			button:hover {
+				background: #0051cc;
+			}
+
+			.loading {
+				display: none;
+				margin: 20px auto;
+				width: 40px;
+				height: 40px;
+				border: 4px solid #007aff;
+				border-top: 4px solid transparent;
+				border-radius: 50%;
+				animation: spin 1s linear infinite;
+			}
+
+			@keyframes spin {
+				0% {
+					transform: rotate(0deg);
+				}
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+
+			.success {
+				display: none;
+				margin-top: 20px;
+				padding: 12px;
+				background: #d4edda;
+				color: #155724;
+				border-radius: 8px;
+				font-size: 14px;
+			}
+
+			.deep-link-handler {
+				display: none;
+				margin-top: 16px;
+				font-size: 12px;
+				color: #666;
+			}
+
+			.btn-fullscreen {
+				margin-top: 16px;
+				padding: 12px;
+				background: #007aff;
+				color: white;
+				border: none;
+				border-radius: 8px;
+				font-size: 16px;
+				cursor: pointer;
+				width: 100%;
+				text-align: center;
+			}
+
+			.btn-fullscreen:hover {
+				background: #0051cc;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<button
+				id="fullscreen-btn"
+				class="btn-fullscreen"
+				onclick="enterFullscreen()"
+			>
+				📱 Go Full Screen
+			</button>
+
+			<h1>Welcome to Your Shared Finance App</h1>
+
+			<div class="btn-group">
+				<button id="btn-adam" onclick="startOAuth('adam')">
+					I'm Adam
+				</button>
+				<button id="btn-riley" onclick="startOAuth('riley')">
+					I'm Riley
+				</button>
+			</div>
+
+			<div class="loading" id="loading-spinner"></div>
+
+			<div class="success" id="success-message">
+				Account linked successfully!
+			</div>
+
+			<div class="deep-link-handler" id="deep-link-info">
+				Redirecting... (JWT token will be received via deep-link)
+			</div>
+		</div>
+
+		<script>
+			function startOAuth(partner) {
+				// Simulate opening WebView to server's OAuth start endpoint
+				const url = `https://your-domain.com/auth/start?partner=${partner}`;
+
+				// In real app: open WebView with this URL
+				alert(
+					`Opening OAuth for ${partner}...\nIn real app: opens WebView to ${url}`
+				);
+
+				// Simulate loading
+				document.getElementById("loading-spinner").style.display =
+					"block";
+				document.getElementById("btn-adam").disabled = true;
+				document.getElementById("btn-riley").disabled = true;
+
+				// Simulate successful OAuth completion after 2 seconds
+				setTimeout(() => {
+					document.getElementById("loading-spinner").style.display =
+						"none";
+					// Auto-redirect to Dashboard after 2 seconds
+					setTimeout(() => {
+						window.location.href = "2_dashboard.html";
+					}, 2000);
+
+					// In real app: this would be handled by deep-link callback
+					// e.g., myapp://login?token=abc123
+				}, 2000);
+			}
+
+			function enterFullscreen() {
+				const elem = document.documentElement;
+				if (elem.requestFullscreen) {
+					elem.requestFullscreen();
+				} else if (elem.mozRequestFullScreen) {
+					/* Firefox */
+					elem.mozRequestFullScreen();
+				} else if (elem.webkitRequestFullscreen) {
+					/* Chrome, Safari, Opera */
+					elem.webkitRequestFullscreen();
+				} else if (elem.msRequestFullscreen) {
+					/* IE/Edge */
+					elem.msRequestFullscreen();
+				}
+
+				// Hide the button after clicking
+				document.getElementById("fullscreen-btn").style.display =
+					"none";
+			}
+		</script>
+	</body>
+</html>

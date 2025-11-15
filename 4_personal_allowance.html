@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Shared Finance App — Personal Allocation</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+			}
+
+			body {
+				background: #f5f5f5;
+				padding: 16px;
+				min-height: 100vh;
+			}
+
+			.header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 12px 16px;
+				background: white;
+				border-radius: 12px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.title {
+				font-size: 18px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.allowance-badge {
+				background: #007aff;
+				color: white;
+				padding: 4px 10px;
+				border-radius: 12px;
+				font-size: 12px;
+				font-weight: 600;
+			}
+
+			.card {
+				background: white;
+				border-radius: 12px;
+				padding: 16px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.card-title {
+				font-size: 16px;
+				font-weight: 600;
+				margin-bottom: 12px;
+				color: #333;
+			}
+
+			.allocation-item {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 12px;
+				border-bottom: 1px solid #eee;
+				margin-bottom: 8px;
+			}
+
+			.category-name {
+				font-size: 14px;
+				color: #333;
+			}
+
+			.amount-input {
+				width: 80px;
+				padding: 6px 8px;
+				font-size: 14px;
+				border: 1px solid #ddd;
+				border-radius: 6px;
+				text-align: right;
+			}
+
+			.add-category {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 12px;
+				background: #f9f9f9;
+				border-radius: 8px;
+				cursor: pointer;
+				font-size: 14px;
+				color: #007aff;
+			}
+
+			.action-bar {
+				display: flex;
+				gap: 8px;
+				margin-top: 16px;
+			}
+
+			.btn {
+				flex: 1;
+				padding: 12px;
+				font-size: 16px;
+				border: none;
+				border-radius: 8px;
+				cursor: pointer;
+				text-align: center;
+			}
+
+			.btn-primary {
+				background: #007aff;
+				color: white;
+			}
+
+			.btn-secondary {
+				background: #888;
+				color: white;
+			}
+
+			.btn-primary:hover {
+				background: #0051cc;
+			}
+
+			.btn-secondary:hover {
+				background: #666;
+			}
+
+			.summary {
+				font-size: 14px;
+				color: #666;
+				margin-top: 8px;
+				text-align: right;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="header">
+			<div class="title">Your Personal Allowance</div>
+			<div class="allowance-badge">£400.00</div>
+		</div>
+
+		<div class="card">
+			<div class="card-title">Allocate Your Allowance</div>
+
+			<div class="allocation-item">
+				<span class="category-name">Hobbies</span>
+				<input
+					type="number"
+					class="amount-input"
+					value="100"
+					min="0"
+					step="1"
+				/>
+			</div>
+
+			<div class="allocation-item">
+				<span class="category-name">Travel</span>
+				<input
+					type="number"
+					class="amount-input"
+					value="75"
+					min="0"
+					step="1"
+				/>
+			</div>
+
+			<div class="allocation-item">
+				<span class="category-name">Dining Out</span>
+				<input
+					type="number"
+					class="amount-input"
+					value="100"
+					min="0"
+					step="1"
+				/>
+			</div>
+
+			<div class="allocation-item">
+				<span class="category-name">Savings</span>
+				<input
+					type="number"
+					class="amount-input"
+					value="50"
+					min="0"
+					step="1"
+				/>
+			</div>
+
+			<div class="add-category" onclick="addCategory()">
+				➕ Add New Category
+			</div>
+
+			<div class="summary">Remaining: £75.00</div>
+		</div>
+
+		<div class="action-bar">
+			<a href="2_dashboard.html" class="btn btn-secondary"
+				>Reset to Default</a
+			>
+			<a href="2_dashboard.html" class="btn btn-primary"
+				>Save Allocation</a
+			>
+		</div>
+
+		<script>
+			function addCategory() {
+				const container = document.querySelector(".card");
+				const newItem = document.createElement("div");
+				newItem.className = "allocation-item";
+				newItem.innerHTML = `
+        <input type="text" placeholder="Category name" style="flex: 1; padding: 6px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px;" />
+        <input type="number" class="amount-input" value="0" min="0" step="1" />
+      `;
+				container.insertBefore(
+					newItem,
+					document.querySelector(".add-category")
+				);
+			}
+
+			function resetAllocation() {
+				document.querySelectorAll(".amount-input").forEach((input) => {
+					input.value = input.dataset.default || 0;
+				});
+				updateRemaining();
+			}
+
+			function saveAllocation() {
+				const allocations = {};
+				document
+					.querySelectorAll(".allocation-item")
+					.forEach((item) => {
+						const name =
+							item.querySelector('input[type="text"]')?.value ||
+							item.querySelector(".category-name").textContent;
+						const amount =
+							parseFloat(
+								item.querySelector(".amount-input").value
+							) || 0;
+						allocations[name] = amount;
+					});
+
+				alert(
+					"Saving allocation:\n" +
+						JSON.stringify(allocations, null, 2)
+				);
+				// In real app: send PATCH to /api/v1/allocate with { personal_allocations: { adam: { ... } } }
+			}
+
+			function updateRemaining() {
+				const total = 1075; // from allowance badge
+				let used = 0;
+				document.querySelectorAll(".amount-input").forEach((input) => {
+					used += parseFloat(input.value) || 0;
+				});
+				document.querySelector(
+					".summary"
+				).textContent = `Remaining: £${(total - used).toFixed(2)}`;
+			}
+
+			// Attach listeners to inputs
+			document.querySelectorAll(".amount-input").forEach((input) => {
+				input.addEventListener("input", updateRemaining);
+			});
+		</script>
+	</body>
+</html>

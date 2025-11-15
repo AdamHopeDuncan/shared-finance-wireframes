@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Shared Finance App — Transaction Review</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+				font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+			}
+
+			body {
+				background: #f5f5f5;
+				padding: 16px;
+				min-height: 100vh;
+			}
+
+			.header {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				padding: 12px 16px;
+				background: white;
+				border-radius: 12px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.title {
+				font-size: 18px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.count-badge {
+				background: #ff9500;
+				color: white;
+				padding: 4px 10px;
+				border-radius: 12px;
+				font-size: 12px;
+				font-weight: 600;
+			}
+
+			.transaction-list {
+				background: white;
+				border-radius: 12px;
+				padding: 16px;
+				margin-bottom: 16px;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			}
+
+			.transaction-item {
+				padding: 12px;
+				border-bottom: 1px solid #eee;
+				margin-bottom: 8px;
+			}
+
+			.transaction-header {
+				display: flex;
+				justify-content: space-between;
+				margin-bottom: 4px;
+			}
+
+			.date {
+				font-size: 12px;
+				color: #666;
+			}
+
+			.amount {
+				font-size: 16px;
+				font-weight: 600;
+				color: #333;
+			}
+
+			.description {
+				font-size: 14px;
+				color: #333;
+				margin-bottom: 8px;
+			}
+
+			.account {
+				font-size: 12px;
+				color: #888;
+				margin-bottom: 8px;
+			}
+
+			.category-selector {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-bottom: 8px;
+			}
+
+			.category-btn {
+				padding: 6px 12px;
+				font-size: 12px;
+				border: 1px solid #ddd;
+				border-radius: 6px;
+				background: white;
+				color: #333;
+				cursor: pointer;
+				flex-shrink: 0;
+			}
+
+			.category-btn.selected {
+				background: #007aff;
+				color: white;
+				border-color: #007aff;
+			}
+
+			.personal-toggle {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				margin-bottom: 16px;
+			}
+
+			.toggle-label {
+				font-size: 14px;
+				color: #333;
+			}
+
+			.toggle-switch {
+				position: relative;
+				display: inline-block;
+				width: 40px;
+				height: 20px;
+			}
+
+			.toggle-switch input {
+				opacity: 0;
+				width: 0;
+				height: 0;
+			}
+
+			.slider {
+				position: absolute;
+				cursor: pointer;
+				top: 0;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				background-color: #ccc;
+				transition: 0.4s;
+				border-radius: 20px;
+			}
+
+			.slider:before {
+				position: absolute;
+				content: "";
+				height: 14px;
+				width: 14px;
+				left: 3px;
+				bottom: 3px;
+				background-color: white;
+				transition: 0.4s;
+				border-radius: 50%;
+			}
+
+			input:checked + .slider {
+				background-color: #007aff;
+			}
+
+			input:checked + .slider:before {
+				transform: translateX(18px);
+			}
+
+			.action-bar {
+				display: flex;
+				gap: 8px;
+				margin-top: 16px;
+			}
+
+			.btn {
+				flex: 1;
+				padding: 12px;
+				font-size: 16px;
+				border: none;
+				border-radius: 8px;
+				cursor: pointer;
+				text-align: center;
+			}
+
+			.btn-primary {
+				background: #007aff;
+				color: white;
+			}
+
+			.btn-secondary {
+				background: #888;
+				color: white;
+			}
+
+			.btn-primary:hover {
+				background: #0051cc;
+			}
+
+			.btn-secondary:hover {
+				background: #666;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="header">
+			<div class="title">Review Transactions</div>
+			<div class="count-badge">3 pending</div>
+		</div>
+
+		<div class="transaction-list">
+			<!-- Transaction 1 -->
+			<div class="transaction-item">
+				<div class="transaction-header">
+					<span class="date">Nov 12</span>
+					<span class="amount">£45.00</span>
+				</div>
+				<div class="description">Tesco Groceries</div>
+				<div class="account">Adam • Account: Current</div>
+				<div class="category-selector">
+					<button class="category-btn" onclick="selectCategory(this)">
+						Bills
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Food
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Savings
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Other
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Personal
+					</button>
+				</div>
+				<div class="personal-toggle">
+					<span class="toggle-switch">
+						<input type="checkbox" id="toggle1" />
+						<span class="slider"></span>
+					</span>
+					<span class="toggle-label">Mark as Personal</span>
+				</div>
+			</div>
+
+			<!-- Transaction 2 -->
+			<div class="transaction-item">
+				<div class="transaction-header">
+					<span class="date">Nov 10</span>
+					<span class="amount">£120.00</span>
+				</div>
+				<div class="description">Netflix Subscription</div>
+				<div class="account">Partner • Account: Current</div>
+				<div class="category-selector">
+					<button class="category-btn" onclick="selectCategory(this)">
+						Bills
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Food
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Savings
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Other
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Personal
+					</button>
+				</div>
+				<div class="personal-toggle">
+					<span class="toggle-switch">
+						<input type="checkbox" id="toggle2" />
+						<span class="slider"></span>
+					</span>
+					<span class="toggle-label">Mark as Personal</span>
+				</div>
+			</div>
+
+			<!-- Transaction 3 -->
+			<div class="transaction-item">
+				<div class="transaction-header">
+					<span class="date">Nov 8</span>
+					<span class="amount">£80.00</span>
+				</div>
+				<div class="description">Amazon Prime</div>
+				<div class="account">Adam • Account: Current</div>
+				<div class="category-selector">
+					<button class="category-btn" onclick="selectCategory(this)">
+						Bills
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Food
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Savings
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Other
+					</button>
+					<button class="category-btn" onclick="selectCategory(this)">
+						Personal
+					</button>
+				</div>
+				<div class="personal-toggle">
+					<span class="toggle-switch">
+						<input type="checkbox" id="toggle3" />
+						<span class="slider"></span>
+					</span>
+					<span class="toggle-label">Mark as Personal</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="action-bar">
+			<a href="2_dashboard.html" class="btn btn-secondary"
+				>Skip for now</a
+			>
+			<a href="2_dashboard.html" class="btn btn-primary">Save & Close</a>
+		</div>
+
+		<script>
+			function selectCategory(btn) {
+				// Deselect all buttons in this row
+				const row = btn.closest(".transaction-item");
+				const buttons = row.querySelectorAll(".category-btn");
+				buttons.forEach((b) => b.classList.remove("selected"));
+				// Select this one
+				btn.classList.add("selected");
+			}
+
+			function skipTransactions() {
+				alert("Skipping uncategorized transactions for now.");
+				// In real app: navigate back to Dashboard
+			}
+
+			function saveTransactions() {
+				alert("Saving categorized transactions...");
+				// In real app: send PATCH to /api/v1/allocate with category assignments
+				// Then navigate back to Dashboard
+			}
+		</script>
+	</body>
+</html>
