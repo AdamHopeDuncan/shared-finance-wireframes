@@ -149,14 +149,6 @@
 
 		<script>
 			function startOAuth(partner) {
-				// Simulate opening WebView to server's OAuth start endpoint
-				const url = `https://your-domain.com/auth/start?partner=${partner}`;
-
-				// In real app: open WebView with this URL
-				alert(
-					`Opening OAuth for ${partner}...\nIn real app: opens WebView to ${url}`
-				);
-
 				// Simulate loading
 				document.getElementById("loading-spinner").style.display =
 					"block";
@@ -167,6 +159,10 @@
 				setTimeout(() => {
 					document.getElementById("loading-spinner").style.display =
 						"none";
+					document.getElementById("success-message").style.display =
+						"block";
+					document.getElementById("deep-link-info").style.display =
+						"block";
 					// Auto-redirect to Dashboard after 2 seconds
 					setTimeout(() => {
 						window.location.href = "2_dashboard.html";
